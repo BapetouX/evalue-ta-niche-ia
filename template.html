@@ -5,6 +5,7 @@
 <title>Audit Niche IA — {{USER_NAME}}</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -40,6 +41,28 @@
     overflow: hidden;
   }
   .page:last-child { page-break-after: auto; }
+
+  /* page numbering */
+  .page-num {
+    position: absolute;
+    bottom: 7mm;
+    right: 18mm;
+    font-size: 9px;
+    color: var(--gray-500);
+    letter-spacing: 0.1em;
+  }
+  .page-num.dark { color: var(--gray-700); }
+
+  .page-tag {
+    position: absolute;
+    bottom: 7mm;
+    left: 18mm;
+    font-size: 9px;
+    color: var(--gray-500);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .page-tag.dark { color: var(--gray-700); }
 
   /* ====================================================== */
   /* COVER PAGE                                              */
@@ -91,7 +114,7 @@
   }
 
   .cover-title {
-    font-size: 76px;
+    font-size: 72px;
     font-weight: 900;
     line-height: 0.92;
     letter-spacing: -0.045em;
@@ -106,11 +129,42 @@
   }
 
   .cover-subtitle {
-    font-size: 14px;
+    font-size: 13px;
     color: var(--gray-300);
     font-weight: 400;
-    margin-top: 8mm;
+    margin-top: 7mm;
     line-height: 1.55;
+  }
+
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4mm;
+    margin-top: 10mm;
+  }
+
+  .cover-stat {
+    padding: 5mm;
+    border-left: 2px solid var(--pink);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .cover-stat-num {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(90deg, var(--pink), var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2mm;
+  }
+
+  .cover-stat-label {
+    font-size: 9px;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
   }
 
   .cover-user-card {
@@ -162,26 +216,34 @@
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.02;
-    margin-bottom: 8mm;
+    margin-bottom: 7mm;
     color: var(--black);
   }
 
+  .section-intro {
+    font-size: 11px;
+    color: var(--gray-700);
+    margin-bottom: 6mm;
+    max-width: 180mm;
+    line-height: 1.55;
+  }
+
   /* ====================================================== */
-  /* SCORE PAGE                                              */
+  /* PAGE 2 — SCORE GLOBAL + TABLE                           */
   /* ====================================================== */
   .score-layout {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
     gap: 14mm;
     align-items: stretch;
-    height: 100%;
+    height: calc(100% - 22mm);
   }
 
   .score-hero {
     background: linear-gradient(135deg, #FFF0F8 0%, #FFFFFF 50%, #EFF6FF 100%);
     border: 1px solid var(--gray-100);
     border-radius: 6mm;
-    padding: 12mm;
+    padding: 10mm;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -198,7 +260,7 @@
   }
 
   .score-value {
-    font-size: 130px;
+    font-size: 120px;
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.06em;
@@ -209,21 +271,32 @@
   }
 
   .score-suffix {
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 500;
     color: var(--gray-500);
     margin-left: 2mm;
   }
 
-  .score-caption {
-    font-size: 12px;
-    color: var(--gray-700);
-    margin-top: 6mm;
-    max-width: 70mm;
-    line-height: 1.55;
+  .score-tier {
+    margin-top: 4mm;
+    padding: 2mm 5mm;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    background: linear-gradient(90deg, var(--pink), var(--blue));
+    color: var(--white);
   }
 
-  /* CRITERIA TABLE — right column */
+  .score-caption {
+    font-size: 11px;
+    color: var(--gray-700);
+    margin-top: 5mm;
+    max-width: 70mm;
+    line-height: 1.5;
+  }
+
   .criteria-table {
     width: 100%;
     border-collapse: separate;
@@ -249,15 +322,15 @@
   }
 
   .criteria-name {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--black);
-    width: 38%;
+    width: 36%;
   }
 
   .criteria-score {
     font-weight: 800;
-    font-size: 15px;
-    width: 16%;
+    font-size: 14px;
+    width: 13%;
   }
 
   .score-high { color: #10B981; }
@@ -268,6 +341,104 @@
     color: var(--gray-700);
     font-size: 10px;
     line-height: 1.5;
+  }
+
+  /* ====================================================== */
+  /* PAGE 3 — RADAR CHART                                    */
+  /* ====================================================== */
+  .radar-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    gap: 16mm;
+    align-items: center;
+    height: calc(100% - 22mm);
+  }
+
+  .radar-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .radar-svg {
+    width: 95mm;
+    height: 95mm;
+  }
+
+  .radar-axis { stroke: #D4D4D8; stroke-width: 0.4; fill: none; }
+  .radar-grid { stroke: #E4E4E7; stroke-width: 0.3; fill: none; }
+  .radar-shape {
+    fill: url(#radarGrad);
+    fill-opacity: 0.55;
+    stroke: url(#radarStroke);
+    stroke-width: 1.5;
+  }
+  .radar-point { fill: var(--black); }
+  .radar-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+    fill: var(--black);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .radar-label-score {
+    font-family: 'Inter', sans-serif;
+    font-size: 8px;
+    font-weight: 800;
+    fill: var(--pink);
+  }
+
+  .radar-legend {
+    margin-top: 6mm;
+    display: flex;
+    flex-direction: column;
+    gap: 3mm;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    font-size: 11px;
+    color: var(--gray-700);
+  }
+
+  .legend-strong { color: #10B981; font-weight: 700; }
+  .legend-weak { color: #EF4444; font-weight: 700; }
+
+  .radar-insights-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 5mm;
+    letter-spacing: -0.02em;
+    color: var(--black);
+  }
+
+  .radar-insight-card {
+    padding: 6mm 7mm;
+    border-radius: 3mm;
+    margin-bottom: 4mm;
+    border-left: 3px solid var(--pink);
+    background: var(--gray-100);
+  }
+  .radar-insight-card.weak { border-left-color: var(--blue); }
+
+  .radar-insight-eyebrow {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--pink);
+    margin-bottom: 2mm;
+  }
+  .radar-insight-card.weak .radar-insight-eyebrow { color: var(--blue); }
+
+  .radar-insight-text {
+    font-size: 11px;
+    color: var(--gray-900);
+    line-height: 1.55;
+    font-weight: 500;
   }
 
   /* ====================================================== */
@@ -318,13 +489,115 @@
   }
 
   /* ====================================================== */
+  /* PAGE — MARKET IN NUMBERS                                */
+  /* ====================================================== */
+  .market-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5mm;
+    height: 60mm;
+    margin-bottom: 6mm;
+  }
+
+  .market-stat {
+    padding: 6mm;
+    border-radius: 4mm;
+    background: linear-gradient(135deg, #FFF0F8 0%, #FFFFFF 50%, #EFF6FF 100%);
+    border: 1px solid var(--gray-100);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .market-stat-num {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .market-stat-suffix {
+    font-size: 13px;
+    color: var(--gray-500);
+    font-weight: 600;
+    margin-left: 1mm;
+    -webkit-text-fill-color: var(--gray-500);
+  }
+
+  .market-stat-label {
+    font-size: 10px;
+    color: var(--black);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2mm;
+  }
+
+  .market-stat-caption {
+    font-size: 9.5px;
+    color: var(--gray-500);
+    line-height: 1.4;
+    margin-top: 1mm;
+  }
+
+  .market-context {
+    padding: 8mm 10mm;
+    border-radius: 4mm;
+    border: 1px solid var(--gray-100);
+    background: var(--gray-100);
+  }
+
+  .market-context-title {
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 3mm;
+    color: var(--black);
+    letter-spacing: -0.01em;
+  }
+
+  .market-context-text {
+    font-size: 11px;
+    color: var(--gray-700);
+    line-height: 1.55;
+  }
+
+  .market-tools-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 6mm;
+    margin-top: 4mm;
+  }
+
+  .tools-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2mm;
+    margin-top: 3mm;
+  }
+
+  .tool-chip {
+    padding: 1.5mm 3.5mm;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    background: var(--white);
+    border: 1px solid var(--gray-300);
+    color: var(--black);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ====================================================== */
   /* STRENGTHS / WEAKNESSES — side by side                   */
   /* ====================================================== */
   .sw-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12mm;
-    height: calc(100% - 12mm);
+    height: calc(100% - 22mm);
   }
 
   .sw-column {
@@ -363,12 +636,12 @@
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr 1fr;
-    gap: 8mm;
-    height: calc(100% - 25mm);
+    gap: 6mm;
+    height: calc(100% - 22mm);
   }
 
   .action-card {
-    padding: 7mm 6mm;
+    padding: 6mm 5mm;
     border: 1px solid var(--gray-100);
     border-radius: 4mm;
     position: relative;
@@ -378,7 +651,7 @@
   .action-number {
     position: absolute;
     top: 5mm;
-    right: 6mm;
+    right: 5mm;
     width: 9mm;
     height: 9mm;
     background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
@@ -392,7 +665,7 @@
   }
 
   .action-title {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
     margin-bottom: 2mm;
     color: var(--black);
@@ -402,9 +675,79 @@
   }
 
   .action-text {
-    font-size: 9.5px;
+    font-size: 9px;
     color: var(--gray-700);
+    line-height: 1.5;
+  }
+
+  /* ====================================================== */
+  /* MESSAGES PROSPECTION                                    */
+  /* ====================================================== */
+  .messages-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6mm;
+    height: calc(100% - 25mm);
+  }
+
+  .message-card {
+    padding: 7mm;
+    border-radius: 4mm;
+    border: 1px solid var(--gray-100);
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .message-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3mm;
+    background: linear-gradient(90deg, var(--pink), var(--blue));
+  }
+
+  .message-channel {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 800;
+    color: var(--pink);
+    margin-top: 3mm;
+    margin-bottom: 1mm;
+  }
+
+  .message-type {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--black);
+    letter-spacing: -0.015em;
+    margin-bottom: 4mm;
+    line-height: 1.2;
+  }
+
+  .message-content {
+    font-size: 9.5px;
+    color: var(--gray-900);
     line-height: 1.55;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--gray-100);
+    padding: 4mm;
+    border-radius: 2mm;
+    white-space: pre-wrap;
+    flex-grow: 1;
+  }
+
+  .message-note {
+    margin-top: 3mm;
+    font-size: 8.5px;
+    color: var(--gray-500);
+    line-height: 1.4;
+    font-style: italic;
   }
 
   /* ====================================================== */
@@ -414,12 +757,12 @@
     display: grid;
     grid-template-columns: 1.1fr 1fr;
     gap: 14mm;
-    height: calc(100% - 12mm);
+    height: calc(100% - 22mm);
     align-items: start;
   }
 
   .verdict-block {
-    padding: 10mm;
+    padding: 9mm;
     border-radius: 5mm;
     background: linear-gradient(135deg, #FFF0F8 0%, #FFFFFF 50%, #EFF6FF 100%);
     border: 1px solid var(--gray-100);
@@ -477,6 +820,99 @@
     color: var(--gray-900);
     font-weight: 500;
     line-height: 1.5;
+  }
+
+  /* ====================================================== */
+  /* ROADMAP 30/60/90                                        */
+  /* ====================================================== */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6mm;
+    height: calc(100% - 22mm);
+  }
+
+  .roadmap-col {
+    border-radius: 4mm;
+    padding: 7mm;
+    background: var(--gray-100);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .roadmap-col::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5mm;
+  }
+
+  .roadmap-col.j30::before { background: var(--pink); }
+  .roadmap-col.j60::before { background: linear-gradient(90deg, var(--pink), var(--blue)); }
+  .roadmap-col.j90::before { background: var(--blue); }
+
+  .roadmap-head {
+    margin-top: 5mm;
+    margin-bottom: 5mm;
+    padding-bottom: 4mm;
+    border-bottom: 1px solid var(--gray-300);
+  }
+
+  .roadmap-period {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--black);
+  }
+
+  .roadmap-period-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gray-500);
+    font-weight: 700;
+    margin-top: 2mm;
+  }
+
+  .roadmap-phase {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 1mm;
+    letter-spacing: -0.005em;
+  }
+  .roadmap-phase-desc {
+    font-size: 9.5px;
+    color: var(--gray-700);
+    margin-bottom: 4mm;
+    line-height: 1.45;
+  }
+
+  .roadmap-items {
+    list-style: none;
+  }
+  .roadmap-items li {
+    font-size: 9.5px;
+    color: var(--gray-900);
+    line-height: 1.5;
+    padding-left: 5mm;
+    margin-bottom: 2.5mm;
+    position: relative;
+  }
+  .roadmap-items li::before {
+    content: '';
+    width: 1.5mm;
+    height: 1.5mm;
+    background: linear-gradient(135deg, var(--pink), var(--blue));
+    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    top: 2.5mm;
   }
 
   /* ====================================================== */
@@ -626,9 +1062,9 @@
 </head>
 <body>
 
-<!-- ========================================================= -->
-<!-- PAGE 1 — COVER                                             -->
-<!-- ========================================================= -->
+<!-- ============================================================ -->
+<!-- PAGE 1 — COVER                                                -->
+<!-- ============================================================ -->
 <div class="page cover">
   <div class="cover-top">
     <div class="cover-logo">AURA ACADEMIE</div>
@@ -637,15 +1073,29 @@
 
   <div class="cover-middle">
     <div>
-      <div class="cover-eyebrow">Audit de niche IA</div>
+      <div class="cover-eyebrow">Audit de niche IA · Rapport complet</div>
       <h1 class="cover-title">
         <span class="cover-title-gradient">Ta niche</span><br>
         passee au scanner.
       </h1>
       <p class="cover-subtitle">
         Une evaluation honnete et structuree de ton positionnement pour vendre des
-        systemes IA. Meme grille que celle utilisee dans Aura Academie avec les eleves.
+        systemes IA en B2B. Meme grille que celle utilisee dans Aura Academie.
       </p>
+      <div class="cover-stats">
+        <div class="cover-stat">
+          <div class="cover-stat-num">6</div>
+          <div class="cover-stat-label">Criteres notes</div>
+        </div>
+        <div class="cover-stat">
+          <div class="cover-stat-num">12</div>
+          <div class="cover-stat-label">Pages d'analyse</div>
+        </div>
+        <div class="cover-stat">
+          <div class="cover-stat-num">90j</div>
+          <div class="cover-stat-label">Roadmap incluse</div>
+        </div>
+      </div>
     </div>
 
     <div class="cover-user-card">
@@ -655,14 +1105,14 @@
   </div>
 
   <div class="cover-bottom">
-    <div>Par Baptiste Simard</div>
-    <div>Aura Academie</div>
+    <div>Par Baptiste Simard · Fondateur Aura Academie + Velios AI</div>
+    <div>aura-academie.com</div>
   </div>
 </div>
 
-<!-- ========================================================= -->
-<!-- PAGE 2 — SCORE GLOBAL + TABLE                              -->
-<!-- ========================================================= -->
+<!-- ============================================================ -->
+<!-- PAGE 2 — SCORE GLOBAL + TABLE                                 -->
+<!-- ============================================================ -->
 <div class="page">
   <div class="section-eyebrow">Note globale</div>
   <h1 class="section-title">Ta niche obtient {{GLOBAL_SCORE}}/10.</h1>
@@ -673,7 +1123,8 @@
       <div>
         <span class="score-value">{{GLOBAL_SCORE}}</span><span class="score-suffix">/10</span>
       </div>
-      <p class="score-caption">Moyenne ponderee des 6 criteres d'evaluation.</p>
+      <div class="score-tier">{{SCORE_TIER}}</div>
+      <p class="score-caption">{{SCORE_TIER_CAPTION}}</p>
     </div>
 
     <table class="criteria-table">
@@ -718,11 +1169,102 @@
       </tbody>
     </table>
   </div>
+
+  <div class="page-tag">02 · Note globale</div>
+  <div class="page-num">02 / 12</div>
 </div>
 
-<!-- ========================================================= -->
-<!-- PAGE 3 — ANALYSIS C1, C2, C3                               -->
-<!-- ========================================================= -->
+<!-- ============================================================ -->
+<!-- PAGE 3 — RADAR CHART                                          -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="section-eyebrow">Cartographie</div>
+  <h1 class="section-title">Forces et faiblesses<br>en un coup d'oeil.</h1>
+
+  <div class="radar-layout">
+    <div class="radar-container">
+      <svg class="radar-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF2DAA" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#4FA8FF" stop-opacity="0.55"/>
+          </linearGradient>
+          <linearGradient id="radarStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF2DAA"/>
+            <stop offset="100%" stop-color="#4FA8FF"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Grid circles 2, 4, 6, 8, 10 -->
+        <circle class="radar-grid" cx="180" cy="180" r="28"/>
+        <circle class="radar-grid" cx="180" cy="180" r="56"/>
+        <circle class="radar-grid" cx="180" cy="180" r="84"/>
+        <circle class="radar-grid" cx="180" cy="180" r="112"/>
+        <circle class="radar-axis" cx="180" cy="180" r="140"/>
+
+        <!-- 6 axes -->
+        <line class="radar-axis" x1="180" y1="180" x2="180" y2="40"/>
+        <line class="radar-axis" x1="180" y1="180" x2="301.24" y2="110"/>
+        <line class="radar-axis" x1="180" y1="180" x2="301.24" y2="250"/>
+        <line class="radar-axis" x1="180" y1="180" x2="180" y2="320"/>
+        <line class="radar-axis" x1="180" y1="180" x2="58.76" y2="250"/>
+        <line class="radar-axis" x1="180" y1="180" x2="58.76" y2="110"/>
+
+        <!-- Data shape (computed dynamically: r = score * 14) -->
+        <polygon class="radar-shape" points="{{RADAR_POINTS}}"/>
+
+        <!-- Data points -->
+        {{RADAR_DOTS}}
+
+        <!-- Labels -->
+        <text class="radar-label" x="180" y="28" text-anchor="middle">Potentiel</text>
+        <text class="radar-label-score" x="180" y="18" text-anchor="middle">{{SCORE_C1}}/10</text>
+
+        <text class="radar-label" x="315" y="108" text-anchor="start">Accessibilite</text>
+        <text class="radar-label-score" x="315" y="98" text-anchor="start">{{SCORE_C2}}/10</text>
+
+        <text class="radar-label" x="315" y="258" text-anchor="start">Douleur</text>
+        <text class="radar-label-score" x="315" y="268" text-anchor="start">{{SCORE_C3}}/10</text>
+
+        <text class="radar-label" x="180" y="340" text-anchor="middle">Concurrence</text>
+        <text class="radar-label-score" x="180" y="350" text-anchor="middle">{{SCORE_C4}}/10</text>
+
+        <text class="radar-label" x="45" y="258" text-anchor="end">Positionnement</text>
+        <text class="radar-label-score" x="45" y="268" text-anchor="end">{{SCORE_C5}}/10</text>
+
+        <text class="radar-label" x="45" y="108" text-anchor="end">Quick wins</text>
+        <text class="radar-label-score" x="45" y="98" text-anchor="end">{{SCORE_C6}}/10</text>
+      </svg>
+    </div>
+
+    <div>
+      <div class="radar-insights-title">Lecture rapide</div>
+
+      <div class="radar-insight-card">
+        <div class="radar-insight-eyebrow">Force principale</div>
+        <div class="radar-insight-text">{{RADAR_STRENGTH}}</div>
+      </div>
+
+      <div class="radar-insight-card weak">
+        <div class="radar-insight-eyebrow">Faiblesse critique</div>
+        <div class="radar-insight-text">{{RADAR_WEAKNESS}}</div>
+      </div>
+
+      <div class="radar-legend">
+        <div class="legend-item"><span class="legend-strong">8-10</span>Excellent — exploiter cet angle en priorite</div>
+        <div class="legend-item"><span style="color: #F59E0B; font-weight: 700;">5-7</span>Acceptable — a renforcer rapidement</div>
+        <div class="legend-item"><span class="legend-weak">0-4</span>Faible — risque structurel a traiter</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-tag">03 · Cartographie</div>
+  <div class="page-num">03 / 12</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 4 — ANALYSIS C1, C2, C3                                  -->
+<!-- ============================================================ -->
 <div class="page">
   <div class="section-eyebrow">Analyse detaillee — 1 / 2</div>
   <h2 class="section-title">Le raisonnement derriere chaque note.</h2>
@@ -752,11 +1294,14 @@
       <div class="analysis-content">{{ANALYSIS_C3}}</div>
     </div>
   </div>
+
+  <div class="page-tag">04 · Analyse</div>
+  <div class="page-num">04 / 12</div>
 </div>
 
-<!-- ========================================================= -->
-<!-- PAGE 4 — ANALYSIS C4, C5, C6                               -->
-<!-- ========================================================= -->
+<!-- ============================================================ -->
+<!-- PAGE 5 — ANALYSIS C4, C5, C6                                  -->
+<!-- ============================================================ -->
 <div class="page">
   <div class="section-eyebrow">Analyse detaillee — 2 / 2</div>
   <h2 class="section-title">Le raisonnement derriere chaque note.</h2>
@@ -786,11 +1331,84 @@
       <div class="analysis-content">{{ANALYSIS_C6}}</div>
     </div>
   </div>
+
+  <div class="page-tag">05 · Analyse</div>
+  <div class="page-num">05 / 12</div>
 </div>
 
-<!-- ========================================================= -->
-<!-- PAGE 5 — STRENGTHS / WEAKNESSES                            -->
-<!-- ========================================================= -->
+<!-- ============================================================ -->
+<!-- PAGE 6 — TON MARCHE EN CHIFFRES                               -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="section-eyebrow">Sizing & metriques</div>
+  <h2 class="section-title">Ton marche en chiffres.</h2>
+  <p class="section-intro">
+    Estimations basees sur les patterns observes dans des niches B2B comparables. A
+    affiner via tes premiers RDV terrain.
+  </p>
+
+  <div class="market-grid">
+    <div class="market-stat">
+      <div>
+        <span class="market-stat-num">{{MARKET_SIZE}}</span><span class="market-stat-suffix">{{MARKET_SIZE_UNIT}}</span>
+      </div>
+      <div>
+        <div class="market-stat-label">Taille de marche</div>
+        <div class="market-stat-caption">{{MARKET_SIZE_CAPTION}}</div>
+      </div>
+    </div>
+
+    <div class="market-stat">
+      <div>
+        <span class="market-stat-num">{{TICKET_RANGE}}</span><span class="market-stat-suffix">€ HT</span>
+      </div>
+      <div>
+        <div class="market-stat-label">Ticket moyen estime</div>
+        <div class="market-stat-caption">{{TICKET_CAPTION}}</div>
+      </div>
+    </div>
+
+    <div class="market-stat">
+      <div>
+        <span class="market-stat-num">{{CYCLE_TIME}}</span><span class="market-stat-suffix">{{CYCLE_UNIT}}</span>
+      </div>
+      <div>
+        <div class="market-stat-label">Cycle de vente</div>
+        <div class="market-stat-caption">{{CYCLE_CAPTION}}</div>
+      </div>
+    </div>
+
+    <div class="market-stat">
+      <div>
+        <span class="market-stat-num">{{PROSPECTS_TO_CLOSE}}</span><span class="market-stat-suffix">contacts</span>
+      </div>
+      <div>
+        <div class="market-stat-label">Pour 1 signature</div>
+        <div class="market-stat-caption">{{PROSPECTS_CAPTION}}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="market-tools-row">
+    <div class="market-context">
+      <div class="market-context-title">Lecture du marche</div>
+      <div class="market-context-text">{{MARKET_CONTEXT}}</div>
+    </div>
+
+    <div class="market-context">
+      <div class="market-context-title">Outils API a brancher</div>
+      <div class="market-context-text">Plateformes deja utilisees dans la niche — branche-toi dessus, deviens une surcouche intelligente.</div>
+      <div class="tools-list">{{API_TOOLS}}</div>
+    </div>
+  </div>
+
+  <div class="page-tag">06 · Sizing</div>
+  <div class="page-num">06 / 12</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 7 — STRENGTHS / WEAKNESSES                               -->
+<!-- ============================================================ -->
 <div class="page">
   <div class="section-eyebrow">Bilan</div>
   <h2 class="section-title">Tes forces et les angles morts a corriger.</h2>
@@ -806,11 +1424,14 @@
       {{WEAKNESSES_BLOCKS}}
     </div>
   </div>
+
+  <div class="page-tag">07 · Bilan</div>
+  <div class="page-num">07 / 12</div>
 </div>
 
-<!-- ========================================================= -->
-<!-- PAGE 6 — ACTION PLAN (6 leviers grid 3x2)                  -->
-<!-- ========================================================= -->
+<!-- ============================================================ -->
+<!-- PAGE 8 — ACTION PLAN (6 leviers grid 3x2)                     -->
+<!-- ============================================================ -->
 <div class="page">
   <div class="section-eyebrow">Plan d'action</div>
   <h2 class="section-title">6 leviers a activer cette semaine.</h2>
@@ -824,7 +1445,7 @@
     <div class="action-card">
       <div class="action-number">2</div>
       <div class="action-title">Chiffre le ROI total</div>
-      <div class="action-text">Cout horaire du decideur multiplie par les heures economisees, cout evite des erreurs, onboarding accelere. ROI annuel chiffre, conservateur et source. C'est ce qui justifie le ticket.</div>
+      <div class="action-text">Cout horaire du decideur multiplie par heures economisees, cout evite des erreurs, onboarding accelere. ROI annuel chiffre, conservateur et source. Justifie le ticket sans negociation.</div>
     </div>
     <div class="action-card">
       <div class="action-number">3</div>
@@ -834,7 +1455,7 @@
     <div class="action-card">
       <div class="action-number">4</div>
       <div class="action-title">Appuie-toi sur les API existantes</div>
-      <div class="action-text">Identifie les outils deja utilises dans la niche qui exposent une API (Pennylane, Qonto, HubSpot...). Vends-toi comme une surcouche intelligente. Moins de friction a l'achat.</div>
+      <div class="action-text">Identifie les outils deja utilises dans la niche qui exposent une API (Pennylane, Qonto, HubSpot...). Vends-toi comme surcouche intelligente. Moins de friction a l'achat.</div>
     </div>
     <div class="action-card">
       <div class="action-number">5</div>
@@ -847,11 +1468,51 @@
       <div class="action-text">Avant un systeme replicable en production, compte minimum 3 semaines. Mieux vaut sous-promettre et sur-livrer. Un premier client decu sur les delais est dommageable.</div>
     </div>
   </div>
+
+  <div class="page-tag">08 · Plan d'action</div>
+  <div class="page-num">08 / 12</div>
 </div>
 
-<!-- ========================================================= -->
-<!-- PAGE 7 — VERDICT + NEXT STEPS                              -->
-<!-- ========================================================= -->
+<!-- ============================================================ -->
+<!-- PAGE 9 — MESSAGES PROSPECTION ADAPTES                         -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="section-eyebrow">Templates prets a l'emploi</div>
+  <h2 class="section-title">3 messages adaptes a ta niche.</h2>
+  <p class="section-intro">
+    Personnalises pour {{NICHE_SHORT}}. Modifie le prenom et la specificite client avant d'envoyer.
+  </p>
+
+  <div class="messages-grid">
+    <div class="message-card">
+      <div class="message-channel">LinkedIn · Signal</div>
+      <div class="message-type">Message d'ouverture sur signal entrant</div>
+      <div class="message-content">{{MSG_TEMPLATE_1}}</div>
+      <div class="message-note">{{MSG_NOTE_1}}</div>
+    </div>
+
+    <div class="message-card">
+      <div class="message-channel">LinkedIn · Cold</div>
+      <div class="message-type">Demande de connexion + 1er message</div>
+      <div class="message-content">{{MSG_TEMPLATE_2}}</div>
+      <div class="message-note">{{MSG_NOTE_2}}</div>
+    </div>
+
+    <div class="message-card">
+      <div class="message-channel">Email · Cold</div>
+      <div class="message-type">Email d'introduction avec angle ROI</div>
+      <div class="message-content">{{MSG_TEMPLATE_3}}</div>
+      <div class="message-note">{{MSG_NOTE_3}}</div>
+    </div>
+  </div>
+
+  <div class="page-tag">09 · Templates prospection</div>
+  <div class="page-num">09 / 12</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 10 — VERDICT + NEXT STEPS                                -->
+<!-- ============================================================ -->
 <div class="page">
   <div class="section-eyebrow">Synthese</div>
   <h2 class="section-title">Verdict et prochaines etapes.</h2>
@@ -863,7 +1524,7 @@
     </div>
 
     <div class="next-steps-block">
-      <div class="verdict-eyebrow">Cette semaine</div>
+      <div class="verdict-eyebrow">A faire cette semaine</div>
       <div class="next-step">
         <div class="next-step-bullet">1</div>
         <div class="next-step-text">{{NEXT_STEP_1}}</div>
@@ -878,11 +1539,63 @@
       </div>
     </div>
   </div>
+
+  <div class="page-tag">10 · Synthese</div>
+  <div class="page-num">10 / 12</div>
 </div>
 
-<!-- ========================================================= -->
-<!-- PAGE 8 — CTA AURA ACADEMIE                                 -->
-<!-- ========================================================= -->
+<!-- ============================================================ -->
+<!-- PAGE 11 — ROADMAP 30/60/90 JOURS                              -->
+<!-- ============================================================ -->
+<div class="page">
+  <div class="section-eyebrow">Calendrier</div>
+  <h2 class="section-title">Ta roadmap 30 / 60 / 90 jours.</h2>
+
+  <div class="roadmap-grid">
+    <div class="roadmap-col j30">
+      <div class="roadmap-head">
+        <div class="roadmap-period">30j</div>
+        <div class="roadmap-period-label">Phase Validation</div>
+      </div>
+      <div class="roadmap-phase">Affiner et tester</div>
+      <div class="roadmap-phase-desc">Verrouille ton ICP exact, ton pricing et ta proposition de valeur avant de scaler.</div>
+      <ul class="roadmap-items">
+        {{ROADMAP_30_ITEMS}}
+      </ul>
+    </div>
+
+    <div class="roadmap-col j60">
+      <div class="roadmap-head">
+        <div class="roadmap-period">60j</div>
+        <div class="roadmap-period-label">Phase Premier Cash</div>
+      </div>
+      <div class="roadmap-phase">Signer le client zero</div>
+      <div class="roadmap-phase-desc">Premier closing + premiere etude de cas + boucles de retour.</div>
+      <ul class="roadmap-items">
+        {{ROADMAP_60_ITEMS}}
+      </ul>
+    </div>
+
+    <div class="roadmap-col j90">
+      <div class="roadmap-head">
+        <div class="roadmap-period">90j</div>
+        <div class="roadmap-period-label">Phase Replicabilite</div>
+      </div>
+      <div class="roadmap-phase">Industrialiser</div>
+      <div class="roadmap-phase-desc">Process commercial repetable + premier MRR + delivery scalable.</div>
+      <ul class="roadmap-items">
+        {{ROADMAP_90_ITEMS}}
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-tag">11 · Roadmap</div>
+  <div class="page-num">11 / 12</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE 12 — CTA AURA ACADEMIE                                   -->
+<!-- ============================================================ -->
 <div class="page cta-page">
   <div class="cta-left">
     <div class="cta-logo">
