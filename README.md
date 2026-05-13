@@ -1,15 +1,17 @@
 # Evalue ta niche IA
 
 > Le skill open source pour auditer ta niche IA avant de prospecter.
-> Meme grille d'evaluation que celle utilisee dans Aura Academy avec les eleves.
+> Meme grille d'evaluation que celle utilisee dans Aura Academie avec les eleves.
+> Genere un rapport PDF brande Aura.
 
 Tu hesites sur ta niche ? Tu as un positionnement IA mais tu doutes ? Ce skill te pose
 6 questions, croise tes reponses avec une grille a 6 criteres (potentiel marche,
 accessibilite, douleur automatisable, concurrence, clarte du positionnement, quick wins),
-et te sort un rapport complet avec note globale, analyse, points forts, points faibles
-et plan d'action.
+et te sort **un rapport PDF de 7 pages brande Aura** avec note globale, analyse, points
+forts, points faibles et plan d'action.
 
-**Sortie** : un fichier Markdown local que tu peux relire, partager, imprimer.
+**Sortie** : un fichier HTML stylé (gradient rose -> blanc -> bleu) qui s'ouvre dans ton
+navigateur, exportable en PDF via Cmd+P.
 **Duree** : 5-10 minutes.
 **Cout** : gratuit (faut juste avoir Claude Code installe).
 
@@ -34,17 +36,7 @@ git clone https://github.com/baptiste-simard/evalue-ta-niche-ia.git ~/.claude/sk
 Si tu n'as pas `git`, telecharge le ZIP du repo depuis GitHub, dezippe-le, et place le
 dossier `evalue-ta-niche-ia` dans `~/.claude/skills/`.
 
-### Etape 2 — Verifier
-
-Dans Claude Code, tape :
-
-```
-/skills
-```
-
-Tu dois voir `evalue-ta-niche-ia` dans la liste.
-
-### Etape 3 — Lancer l'audit
+### Etape 2 — Lancer l'audit
 
 Dans Claude Code, tape simplement :
 
@@ -54,19 +46,26 @@ evalue ma niche
 
 Le skill se declenche automatiquement et te pose les 6 questions une par une.
 
+### Etape 3 — Exporter en PDF
+
+Quand le rapport s'ouvre dans ton navigateur :
+1. Fais **Cmd+P** (Mac) ou **Ctrl+P** (Windows)
+2. Choisis **"Enregistrer en PDF"** comme destination
+3. **Decoche "En-tetes et pieds de page"** pour un rendu propre
+4. Clique sur **Enregistrer**
+
 ---
 
 ## Ce que tu vas recevoir
 
-Un fichier `audit-niche-AAAA-MM-JJ.md` dans ton dossier courant, avec :
+Un rapport PDF de **7 pages brande Aura Academie** :
 
-- **Note globale /10** + sous-scores par critere
-- **Analyse detaillee** sur chaque critere (raisonnement, signaux, risques)
-- **Ce qui est solide** dans ton positionnement actuel
-- **Ce qui doit etre ameliore** (avec des pistes concretes)
-- **Plan d'action — 6 leviers a activer** pour passer a la phase commerciale
-- **Verdict** honnete et motivant
-- **Prochaines etapes** specifiques a ta niche
+1. **Couverture** : niche evaluee + date
+2. **Note globale + tableau de scoring** des 6 criteres
+3-4. **Analyse detaillee** sur chaque critere (raisonnement, signaux, risques)
+5. **Points forts + points faibles** (3 chacun)
+6. **Plan d'action** : 6 leviers a activer cette semaine
+7. **Verdict + prochaines etapes** + page CTA Aura Academie
 
 ---
 
@@ -83,10 +82,22 @@ Un fichier `audit-niche-AAAA-MM-JJ.md` dans ton dossier courant, avec :
 
 ---
 
+## Comment fonctionne l'analyse
+
+Le skill ne fait pas de recherche web — il analyse :
+1. Les **6 reponses** que tu donnes en interview
+2. La **grille bareme** integree (seuils 8-10 / 5-7 / 0-4)
+3. La **connaissance generale** de Claude sur le marche IA B2B France/Europe
+
+C'est de l'analyse experte basee sur la grille + le savoir de Claude. Le rapport est
+honnete : si ta niche est faible, c'est dit clairement.
+
+---
+
 ## Pour aller plus loin
 
 - **Apprendre a installer et utiliser Claude Code** (et des skills comme celui-ci) → [Aura OS](https://os.aura-academie.com)
-- **Apprendre a vendre des systemes IA en B2B** → [Aura Academy](https://aura-academie.com)
+- **Apprendre a vendre des systemes IA en B2B** → [Aura Academie](https://aura-academie.com)
 - **Tu as une boite et tu veux qu'on installe ton systeme IA pour toi** → [Velios AI](https://velios.ai)
 
 ---
@@ -97,4 +108,4 @@ MIT. Fork, fais evoluer, partage.
 
 ---
 
-*Cree par [Baptiste Simard](https://www.instagram.com/bapt.autoai/) — fondateur Aura Academy + Velios AI.*
+*Cree par [Baptiste Simard](https://www.instagram.com/bapt.autoai/) — fondateur Aura Academie + Velios AI.*

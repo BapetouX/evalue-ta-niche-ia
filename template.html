@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Audit Niche IA — {{USER_NAME}}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #FF2DAA;
+    --blue: #4FA8FF;
+    --black: #0A0A0A;
+    --gray-900: #18181B;
+    --gray-700: #3F3F46;
+    --gray-500: #71717A;
+    --gray-300: #D4D4D8;
+    --gray-100: #F4F4F5;
+    --white: #FFFFFF;
+  }
+
+  html, body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--black);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  @page { size: A4; margin: 0; }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 20mm;
+    page-break-after: always;
+    position: relative;
+    background: var(--white);
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ===== COVER PAGE ===== */
+  .cover {
+    background: var(--black);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25mm 20mm;
+  }
+
+  .cover-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cover-logo {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--pink) 0%, var(--white) 50%, var(--blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .cover-date {
+    font-size: 11px;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .cover-middle {
+    margin: 40mm 0;
+  }
+
+  .cover-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gray-500);
+    margin-bottom: 8mm;
+  }
+
+  .cover-title {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 6mm;
+  }
+
+  .cover-title-gradient {
+    background: linear-gradient(90deg, var(--pink) 0%, var(--white) 50%, var(--blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .cover-subtitle {
+    font-size: 18px;
+    color: var(--gray-300);
+    font-weight: 400;
+    margin-top: 10mm;
+    max-width: 140mm;
+  }
+
+  .cover-user {
+    margin-top: 15mm;
+    padding-top: 10mm;
+    border-top: 1px solid var(--gray-700);
+  }
+
+  .cover-user-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gray-500);
+    margin-bottom: 3mm;
+  }
+
+  .cover-user-name {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .cover-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ===== SCORE PAGE ===== */
+  .section-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--pink);
+    font-weight: 600;
+    margin-bottom: 4mm;
+  }
+
+  .section-title {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 8mm;
+    color: var(--black);
+  }
+
+  .score-hero {
+    margin: 15mm 0;
+    text-align: center;
+    padding: 15mm 0;
+    border-radius: 8mm;
+    background: linear-gradient(135deg, #FFF0F8 0%, #FFFFFF 50%, #EFF6FF 100%);
+    border: 1px solid var(--gray-100);
+  }
+
+  .score-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gray-500);
+    margin-bottom: 4mm;
+  }
+
+  .score-value {
+    font-size: 96px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    background: linear-gradient(90deg, var(--pink) 0%, var(--blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .score-suffix {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--gray-500);
+    margin-left: 2mm;
+  }
+
+  /* ===== CRITERIA TABLE ===== */
+  .criteria-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 8mm;
+  }
+
+  .criteria-table th {
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gray-500);
+    font-weight: 600;
+    padding: 4mm 4mm 4mm 0;
+    border-bottom: 2px solid var(--black);
+  }
+
+  .criteria-table td {
+    padding: 5mm 4mm 5mm 0;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+    font-size: 12px;
+  }
+
+  .criteria-name {
+    font-weight: 600;
+    color: var(--black);
+    width: 50mm;
+  }
+
+  .criteria-score {
+    font-weight: 800;
+    font-size: 18px;
+    width: 25mm;
+  }
+
+  .score-high { color: #10B981; }
+  .score-mid { color: #F59E0B; }
+  .score-low { color: #EF4444; }
+
+  .criteria-comment {
+    color: var(--gray-700);
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  /* ===== ANALYSIS SECTIONS ===== */
+  h2.analysis-section-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 15mm 0 6mm 0;
+    color: var(--black);
+  }
+
+  h3.criterion-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 8mm 0 3mm 0;
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+  }
+
+  .criterion-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 12mm;
+    padding: 1mm 3mm;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--pink) 0%, var(--blue) 100%);
+    color: var(--white);
+  }
+
+  .criterion-content p {
+    color: var(--gray-700);
+    margin-bottom: 3mm;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  /* ===== POINT BLOCKS ===== */
+  .point-block {
+    background: var(--gray-100);
+    border-radius: 4mm;
+    padding: 6mm;
+    margin-bottom: 4mm;
+    border-left: 3px solid var(--pink);
+  }
+
+  .point-block.weakness { border-left-color: var(--blue); }
+
+  .point-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2mm;
+    color: var(--black);
+  }
+
+  .point-text {
+    font-size: 12px;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+
+  /* ===== ACTION PLAN ===== */
+  .action-list {
+    counter-reset: action-counter;
+    list-style: none;
+    margin-top: 6mm;
+  }
+
+  .action-item {
+    counter-increment: action-counter;
+    padding-left: 16mm;
+    margin-bottom: 8mm;
+    position: relative;
+  }
+
+  .action-item::before {
+    content: counter(action-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 11mm;
+    height: 11mm;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .action-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2mm;
+    color: var(--black);
+  }
+
+  .action-text {
+    font-size: 12px;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+
+  /* ===== VERDICT ===== */
+  .verdict-block {
+    margin-top: 10mm;
+    padding: 10mm;
+    border-radius: 6mm;
+    background: linear-gradient(135deg, #FFF0F8 0%, #FFFFFF 50%, #EFF6FF 100%);
+    border: 1px solid var(--gray-100);
+  }
+
+  .verdict-text {
+    font-size: 14px;
+    color: var(--gray-900);
+    line-height: 1.7;
+    font-weight: 500;
+  }
+
+  /* ===== NEXT STEPS ===== */
+  .next-steps {
+    margin-top: 10mm;
+  }
+
+  .next-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 4mm;
+    padding: 4mm 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .next-step-bullet {
+    width: 6mm;
+    height: 6mm;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+    flex-shrink: 0;
+    margin-top: 2mm;
+  }
+
+  .next-step-text {
+    font-size: 13px;
+    color: var(--gray-900);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* ===== CTA PAGE (LAST) ===== */
+  .cta-page {
+    background: var(--black);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30mm 20mm;
+  }
+
+  .cta-logo {
+    width: 50mm;
+    height: 50mm;
+    margin-bottom: 15mm;
+  }
+
+  .cta-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .cta-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--gray-500);
+    margin-bottom: 6mm;
+  }
+
+  .cta-title {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin-bottom: 8mm;
+    max-width: 160mm;
+  }
+
+  .cta-title-gradient {
+    background: linear-gradient(90deg, var(--pink) 0%, var(--white) 50%, var(--blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .cta-subtitle {
+    font-size: 16px;
+    color: var(--gray-300);
+    line-height: 1.6;
+    max-width: 140mm;
+    margin-bottom: 15mm;
+    font-weight: 400;
+  }
+
+  .cta-features {
+    display: flex;
+    gap: 8mm;
+    margin-bottom: 15mm;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cta-feature {
+    text-align: left;
+    padding: 5mm 7mm;
+    border: 1px solid var(--gray-700);
+    border-radius: 4mm;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .cta-feature-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--pink);
+    margin-bottom: 2mm;
+    font-weight: 600;
+  }
+
+  .cta-feature-text {
+    font-size: 13px;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .cta-button {
+    display: inline-block;
+    padding: 6mm 12mm;
+    background: linear-gradient(90deg, var(--pink) 0%, var(--blue) 100%);
+    color: var(--white);
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    margin-bottom: 6mm;
+  }
+
+  .cta-url {
+    font-size: 12px;
+    color: var(--gray-500);
+    letter-spacing: 0.05em;
+  }
+
+  .cta-footer {
+    margin-top: 20mm;
+    padding-top: 8mm;
+    border-top: 1px solid var(--gray-700);
+    font-size: 10px;
+    color: var(--gray-500);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  @media print {
+    .page { page-break-after: always; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- COVER PAGE                                    -->
+<!-- ============================================ -->
+<div class="page cover">
+  <div class="cover-top">
+    <div class="cover-logo">AURA ACADEMIE</div>
+    <div class="cover-date">{{DATE_LONG}}</div>
+  </div>
+
+  <div class="cover-middle">
+    <div class="cover-eyebrow">Audit de niche IA</div>
+    <h1 class="cover-title">
+      <span class="cover-title-gradient">Ta niche</span><br>
+      passée au<br>
+      scanner.
+    </h1>
+    <p class="cover-subtitle">
+      Une evaluation honnete et structuree de ton positionnement pour vendre des systemes IA.
+      Meme grille que celle utilisee dans Aura Academie avec les eleves.
+    </p>
+
+    <div class="cover-user">
+      <div class="cover-user-label">Niche evaluee</div>
+      <div class="cover-user-name">{{NICHE_SUMMARY}}</div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div>Par Baptiste Simard</div>
+    <div>Aura Academie</div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SCORE GLOBAL + CRITERIA TABLE                 -->
+<!-- ============================================ -->
+<div class="page">
+  <div class="section-eyebrow">Note globale</div>
+  <h1 class="section-title">Ta niche obtient<br>{{GLOBAL_SCORE}}/10.</h1>
+
+  <div class="score-hero">
+    <div class="score-label">Score global</div>
+    <div>
+      <span class="score-value">{{GLOBAL_SCORE}}</span><span class="score-suffix">/10</span>
+    </div>
+  </div>
+
+  <table class="criteria-table">
+    <thead>
+      <tr>
+        <th>Critere</th>
+        <th>Note</th>
+        <th>Commentaire</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="criteria-name">Potentiel marche</td>
+        <td class="criteria-score {{SCORE_CLASS_C1}}">{{SCORE_C1}}/10</td>
+        <td class="criteria-comment">{{COMMENT_C1}}</td>
+      </tr>
+      <tr>
+        <td class="criteria-name">Accessibilite clients</td>
+        <td class="criteria-score {{SCORE_CLASS_C2}}">{{SCORE_C2}}/10</td>
+        <td class="criteria-comment">{{COMMENT_C2}}</td>
+      </tr>
+      <tr>
+        <td class="criteria-name">Douleur automatisable</td>
+        <td class="criteria-score {{SCORE_CLASS_C3}}">{{SCORE_C3}}/10</td>
+        <td class="criteria-comment">{{COMMENT_C3}}</td>
+      </tr>
+      <tr>
+        <td class="criteria-name">Concurrence agences IA</td>
+        <td class="criteria-score {{SCORE_CLASS_C4}}">{{SCORE_C4}}/10</td>
+        <td class="criteria-comment">{{COMMENT_C4}}</td>
+      </tr>
+      <tr>
+        <td class="criteria-name">Clarte du positionnement</td>
+        <td class="criteria-score {{SCORE_CLASS_C5}}">{{SCORE_C5}}/10</td>
+        <td class="criteria-comment">{{COMMENT_C5}}</td>
+      </tr>
+      <tr>
+        <td class="criteria-name">Quick wins possibles</td>
+        <td class="criteria-score {{SCORE_CLASS_C6}}">{{SCORE_C6}}/10</td>
+        <td class="criteria-comment">{{COMMENT_C6}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================================ -->
+<!-- ANALYSIS BY CRITERION                         -->
+<!-- ============================================ -->
+<div class="page">
+  <div class="section-eyebrow">Analyse detaillee</div>
+  <h2 class="analysis-section-title">Le raisonnement<br>derriere chaque note.</h2>
+
+  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C1}}/10</span>Potentiel marche</h3>
+  <div class="criterion-content">{{ANALYSIS_C1}}</div>
+
+  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C2}}/10</span>Accessibilite clients</h3>
+  <div class="criterion-content">{{ANALYSIS_C2}}</div>
+
+  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C3}}/10</span>Douleur automatisable</h3>
+  <div class="criterion-content">{{ANALYSIS_C3}}</div>
+</div>
+
+<div class="page">
+  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C4}}/10</span>Concurrence agences IA</h3>
+  <div class="criterion-content">{{ANALYSIS_C4}}</div>
+
+  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C5}}/10</span>Clarte du positionnement</h3>
+  <div class="criterion-content">{{ANALYSIS_C5}}</div>
+
+  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C6}}/10</span>Quick wins possibles</h3>
+  <div class="criterion-content">{{ANALYSIS_C6}}</div>
+</div>
+
+<!-- ============================================ -->
+<!-- STRENGTHS & WEAKNESSES                        -->
+<!-- ============================================ -->
+<div class="page">
+  <div class="section-eyebrow">Ce qui est solide</div>
+  <h2 class="analysis-section-title">Tes points forts.</h2>
+  {{STRENGTHS_BLOCKS}}
+
+  <div class="section-eyebrow" style="margin-top: 15mm;">Ce qui doit etre ameliore</div>
+  <h2 class="analysis-section-title">Les angles morts<br>a corriger.</h2>
+  {{WEAKNESSES_BLOCKS}}
+</div>
+
+<!-- ============================================ -->
+<!-- ACTION PLAN — 6 LEVIERS                       -->
+<!-- ============================================ -->
+<div class="page">
+  <div class="section-eyebrow">Plan d'action</div>
+  <h2 class="analysis-section-title">6 leviers a activer<br>cette semaine.</h2>
+
+  <ol class="action-list">
+    <li class="action-item">
+      <div class="action-title">Commence par ton entourage</div>
+      <div class="action-text">Identifie dans ton reseau proche une personne dans la niche cible et propose une demo live sur ses vraies donnees. C'est le chemin le plus court vers ta premiere preuve sociale.</div>
+    </li>
+    <li class="action-item">
+      <div class="action-title">Chiffre le ROI total du systeme</div>
+      <div class="action-text">Cout horaire du decideur multiplie par les heures economisees, cout evite des erreurs, onboarding accelere. Arrive face au prospect avec un ROI annuel chiffre, conservateur et source. C'est ce qui justifie le ticket sans negociation.</div>
+    </li>
+    <li class="action-item">
+      <div class="action-title">Ne te limite pas a l'offre initiale</div>
+      <div class="action-text">L'horizontale que tu as choisie est un point d'entree dans une verticale. A mesure que tu discutes avec des clients, tu identifies d'autres douleurs. Objectif a 6-12 mois : devenir la reference IA de cette verticale.</div>
+    </li>
+    <li class="action-item">
+      <div class="action-title">Appuie-toi sur les plateformes ouvertes par API</div>
+      <div class="action-text">Identifie les outils deja utilises par ta niche qui exposent une API (Pennylane, Qonto, HubSpot...). Vends-toi comme une surcouche intelligente du logiciel existant plutot qu'un nouvel outil a adopter. Moins de friction a l'achat.</div>
+    </li>
+    <li class="action-item">
+      <div class="action-title">Definis input et output du systeme</div>
+      <div class="action-text">Precise ce qui entre (fichiers, frequence) et ce qui sort (interface, format, alertes). C'est ce qui permet au prospect de se projeter. n8n pour aller vite, Claude Code pour la robustesse en production.</div>
+    </li>
+    <li class="action-item">
+      <div class="action-title">Ne promets pas 7 jours de livraison</div>
+      <div class="action-text">Avant d'avoir quelque chose de replicable en production, compte minimum 3 semaines. Mieux vaut sous-promettre et sur-livrer. Un premier client decu sur les delais est bien plus dommageable qu'un prospect a qui on a annonce 4 semaines des le depart.</div>
+    </li>
+  </ol>
+</div>
+
+<!-- ============================================ -->
+<!-- VERDICT + NEXT STEPS                          -->
+<!-- ============================================ -->
+<div class="page">
+  <div class="section-eyebrow">Verdict</div>
+  <h2 class="analysis-section-title">Synthese.</h2>
+
+  <div class="verdict-block">
+    <p class="verdict-text">{{VERDICT_TEXT}}</p>
+  </div>
+
+  <div class="section-eyebrow" style="margin-top: 15mm;">Prochaines etapes</div>
+  <h2 class="analysis-section-title">Ce que tu fais<br>cette semaine.</h2>
+
+  <div class="next-steps">
+    <div class="next-step"><div class="next-step-bullet"></div><div class="next-step-text">{{NEXT_STEP_1}}</div></div>
+    <div class="next-step"><div class="next-step-bullet"></div><div class="next-step-text">{{NEXT_STEP_2}}</div></div>
+    <div class="next-step"><div class="next-step-bullet"></div><div class="next-step-text">{{NEXT_STEP_3}}</div></div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- CTA PAGE (FINAL) — Aura Academie               -->
+<!-- ============================================ -->
+<div class="page cta-page">
+  <div class="cta-logo">
+    <img src="assets/logo.png" alt="AURA" />
+  </div>
+
+  <div class="cta-eyebrow">Tu veux passer a la vitesse superieure ?</div>
+
+  <h1 class="cta-title">
+    On peut <span class="cta-title-gradient">t'aider a scaler</span><br>
+    ton offre d'agence IA.
+  </h1>
+
+  <p class="cta-subtitle">
+    Aura Academie c'est la formation complete pour vendre des systemes IA en B2B :
+    positionnement, prospection, closing, delivery, scale. Plus de 100 eleves formes.
+  </p>
+
+  <div class="cta-features">
+    <div class="cta-feature">
+      <div class="cta-feature-title">Methode</div>
+      <div class="cta-feature-text">Du 0 au 10K€/mois</div>
+    </div>
+    <div class="cta-feature">
+      <div class="cta-feature-title">Communaute</div>
+      <div class="cta-feature-text">100+ eleves actifs</div>
+    </div>
+    <div class="cta-feature">
+      <div class="cta-feature-title">Suivi</div>
+      <div class="cta-feature-text">Audits niches + R1 reels</div>
+    </div>
+  </div>
+
+  <a href="https://aura-academie.com" class="cta-button">Rejoindre Aura Academie</a>
+  <div class="cta-url">aura-academie.com</div>
+
+  <div class="cta-footer">
+    Aura Academie · Par Baptiste Simard · {{DATE_SHORT}}
+  </div>
+</div>
+
+</body>
+</html>
