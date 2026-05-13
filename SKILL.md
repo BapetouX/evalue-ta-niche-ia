@@ -27,7 +27,8 @@ faibles et plan d'action.
 
 **Langue de sortie** : francais.
 **Output** : un fichier HTML local que tu ouvres dans ton navigateur et que tu exportes en
-PDF via Cmd+P. Mise en page A4, branding Aura (rose -> blanc -> bleu), 7 pages.
+PDF via Cmd+P. **Format 16:9 paysage** (297mm x 167mm), branding Aura (rose -> blanc -> bleu),
+8 pages.
 **Pas d'emojis** dans le rapport.
 
 ---
@@ -36,7 +37,7 @@ PDF via Cmd+P. Mise en page A4, branding Aura (rose -> blanc -> bleu), 7 pages.
 
 Demarrer par un message d'accueil court :
 
-> Salut. Je vais auditer ta niche IA en 6 questions et te sortir un rapport PDF brande
+> Salut. Je vais auditer ta niche IA en 6 questions et te sortir un rapport PDF 16:9 brande
 > Aura Academie. Sois le plus concret possible — plus tu es precis, plus l'analyse sera
 > juste. C'est parti.
 
@@ -233,11 +234,13 @@ Afficher dans le chat :
 >
 > [2-3 phrases sur les conclusions principales]
 >
-> **Pour le sauvegarder en PDF** :
+> **Pour le sauvegarder en PDF (format 16:9)** :
 > 1. Dans le navigateur, fais Cmd+P (Mac) ou Ctrl+P (Windows)
 > 2. Choisis "Enregistrer en PDF" comme destination
-> 3. Decoche "En-tetes et pieds de page" pour un rendu propre
-> 4. Clique sur "Enregistrer"
+> 3. Mets l'orientation sur **Paysage**
+> 4. Dans "Mise en page" / "Format papier" : choisis **Personnalise** -> 297mm x 167mm (ou choisis "A4 paysage" si Personnalise n'est pas dispo)
+> 5. Decoche "En-tetes et pieds de page"
+> 6. Clique sur "Enregistrer"
 >
 > Tu veux que je t'aide a travailler sur un point faible specifique ?
 

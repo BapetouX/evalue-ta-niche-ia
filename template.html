@@ -24,30 +24,32 @@
     font-family: 'Inter', -apple-system, sans-serif;
     color: var(--black);
     background: var(--white);
-    line-height: 1.6;
-    font-size: 14px;
+    line-height: 1.5;
+    font-size: 12px;
   }
 
-  @page { size: A4; margin: 0; }
+  @page { size: 297mm 167mm; margin: 0; }
 
   .page {
-    width: 210mm;
-    min-height: 297mm;
-    padding: 20mm;
+    width: 297mm;
+    height: 167mm;
+    padding: 14mm 18mm;
     page-break-after: always;
     position: relative;
     background: var(--white);
+    overflow: hidden;
   }
   .page:last-child { page-break-after: auto; }
 
-  /* ===== COVER PAGE ===== */
+  /* ====================================================== */
+  /* COVER PAGE                                              */
+  /* ====================================================== */
   .cover {
     background: var(--black);
     color: var(--white);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 25mm 20mm;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 14mm 18mm;
   }
 
   .cover-top {
@@ -57,9 +59,9 @@
   }
 
   .cover-logo {
-    font-size: 18px;
+    font-size: 14px;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.05em;
     background: linear-gradient(90deg, var(--pink) 0%, var(--white) 50%, var(--blue) 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -67,29 +69,32 @@
   }
 
   .cover-date {
-    font-size: 11px;
+    font-size: 10px;
     color: var(--gray-500);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.15em;
   }
 
   .cover-middle {
-    margin: 40mm 0;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20mm;
+    align-items: center;
   }
 
   .cover-eyebrow {
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.25em;
     color: var(--gray-500);
-    margin-bottom: 8mm;
+    margin-bottom: 6mm;
   }
 
   .cover-title {
-    font-size: 64px;
+    font-size: 76px;
     font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
     margin-bottom: 6mm;
   }
 
@@ -101,84 +106,102 @@
   }
 
   .cover-subtitle {
-    font-size: 18px;
+    font-size: 14px;
     color: var(--gray-300);
     font-weight: 400;
-    margin-top: 10mm;
-    max-width: 140mm;
+    margin-top: 8mm;
+    line-height: 1.55;
   }
 
-  .cover-user {
-    margin-top: 15mm;
-    padding-top: 10mm;
-    border-top: 1px solid var(--gray-700);
+  .cover-user-card {
+    padding: 10mm;
+    border: 1px solid var(--gray-700);
+    border-radius: 4mm;
+    background: linear-gradient(135deg, rgba(255,45,170,0.06), rgba(79,168,255,0.06));
   }
 
   .cover-user-label {
-    font-size: 10px;
+    font-size: 9px;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.2em;
     color: var(--gray-500);
-    margin-bottom: 3mm;
+    margin-bottom: 4mm;
   }
 
   .cover-user-name {
-    font-size: 22px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 700;
     color: var(--white);
+    line-height: 1.3;
   }
 
   .cover-bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 10px;
+    font-size: 9px;
     color: var(--gray-500);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
   }
 
-  /* ===== SCORE PAGE ===== */
+  /* ====================================================== */
+  /* SHARED                                                  */
+  /* ====================================================== */
   .section-eyebrow {
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
     color: var(--pink);
-    font-weight: 600;
-    margin-bottom: 4mm;
+    font-weight: 700;
+    margin-bottom: 3mm;
   }
 
   .section-title {
-    font-size: 36px;
+    font-size: 32px;
     font-weight: 800;
     letter-spacing: -0.03em;
-    line-height: 1.05;
+    line-height: 1.02;
     margin-bottom: 8mm;
     color: var(--black);
   }
 
+  /* ====================================================== */
+  /* SCORE PAGE                                              */
+  /* ====================================================== */
+  .score-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 14mm;
+    align-items: stretch;
+    height: 100%;
+  }
+
   .score-hero {
-    margin: 15mm 0;
-    text-align: center;
-    padding: 15mm 0;
-    border-radius: 8mm;
     background: linear-gradient(135deg, #FFF0F8 0%, #FFFFFF 50%, #EFF6FF 100%);
     border: 1px solid var(--gray-100);
+    border-radius: 6mm;
+    padding: 12mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
   }
 
   .score-label {
-    font-size: 12px;
+    font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
     color: var(--gray-500);
     margin-bottom: 4mm;
   }
 
   .score-value {
-    font-size: 96px;
+    font-size: 130px;
     font-weight: 900;
     line-height: 1;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.06em;
     background: linear-gradient(90deg, var(--pink) 0%, var(--blue) 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -186,48 +209,55 @@
   }
 
   .score-suffix {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 500;
     color: var(--gray-500);
     margin-left: 2mm;
   }
 
-  /* ===== CRITERIA TABLE ===== */
+  .score-caption {
+    font-size: 12px;
+    color: var(--gray-700);
+    margin-top: 6mm;
+    max-width: 70mm;
+    line-height: 1.55;
+  }
+
+  /* CRITERIA TABLE — right column */
   .criteria-table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    margin-top: 8mm;
   }
 
   .criteria-table th {
     text-align: left;
-    font-size: 10px;
+    font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 0.15em;
     color: var(--gray-500);
     font-weight: 600;
-    padding: 4mm 4mm 4mm 0;
+    padding: 3mm 3mm 3mm 0;
     border-bottom: 2px solid var(--black);
   }
 
   .criteria-table td {
-    padding: 5mm 4mm 5mm 0;
+    padding: 3.5mm 3mm 3.5mm 0;
     border-bottom: 1px solid var(--gray-100);
     vertical-align: top;
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .criteria-name {
     font-weight: 600;
     color: var(--black);
-    width: 50mm;
+    width: 38%;
   }
 
   .criteria-score {
     font-weight: 800;
-    font-size: 18px;
-    width: 25mm;
+    font-size: 15px;
+    width: 16%;
   }
 
   .score-high { color: #10B981; }
@@ -236,95 +266,121 @@
 
   .criteria-comment {
     color: var(--gray-700);
-    font-size: 11px;
-    line-height: 1.55;
+    font-size: 10px;
+    line-height: 1.5;
   }
 
-  /* ===== ANALYSIS SECTIONS ===== */
-  h2.analysis-section-title {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    margin: 15mm 0 6mm 0;
-    color: var(--black);
+  /* ====================================================== */
+  /* ANALYSIS PAGES (3 criteria per page, 3 cols)            */
+  /* ====================================================== */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10mm;
+    height: calc(100% - 25mm);
   }
 
-  h3.criterion-title {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    margin: 8mm 0 3mm 0;
-    color: var(--black);
+  .analysis-card {
     display: flex;
-    align-items: center;
-    gap: 4mm;
+    flex-direction: column;
   }
 
-  .criterion-badge {
+  .analysis-head {
+    margin-bottom: 4mm;
+  }
+
+  .analysis-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 12mm;
-    padding: 1mm 3mm;
+    padding: 1.2mm 3mm;
     border-radius: 100px;
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 10px;
+    font-weight: 800;
     background: linear-gradient(90deg, var(--pink) 0%, var(--blue) 100%);
     color: var(--white);
-  }
-
-  .criterion-content p {
-    color: var(--gray-700);
     margin-bottom: 3mm;
-    font-size: 12px;
-    line-height: 1.65;
   }
 
-  /* ===== POINT BLOCKS ===== */
+  .analysis-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--black);
+    line-height: 1.15;
+  }
+
+  .analysis-content p {
+    color: var(--gray-700);
+    font-size: 10.5px;
+    line-height: 1.55;
+    margin-bottom: 3mm;
+  }
+
+  /* ====================================================== */
+  /* STRENGTHS / WEAKNESSES — side by side                   */
+  /* ====================================================== */
+  .sw-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12mm;
+    height: calc(100% - 12mm);
+  }
+
+  .sw-column {
+    display: flex;
+    flex-direction: column;
+  }
+
   .point-block {
     background: var(--gray-100);
-    border-radius: 4mm;
-    padding: 6mm;
-    margin-bottom: 4mm;
+    border-radius: 3mm;
+    padding: 5mm;
+    margin-bottom: 3mm;
     border-left: 3px solid var(--pink);
   }
 
   .point-block.weakness { border-left-color: var(--blue); }
 
   .point-title {
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
-    margin-bottom: 2mm;
+    margin-bottom: 1.5mm;
     color: var(--black);
+    letter-spacing: -0.005em;
   }
 
   .point-text {
-    font-size: 12px;
+    font-size: 10px;
     color: var(--gray-700);
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
-  /* ===== ACTION PLAN ===== */
-  .action-list {
-    counter-reset: action-counter;
-    list-style: none;
-    margin-top: 6mm;
+  /* ====================================================== */
+  /* ACTION PLAN — 6 leviers, 3x2 grid                       */
+  /* ====================================================== */
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 8mm;
+    height: calc(100% - 25mm);
   }
 
-  .action-item {
-    counter-increment: action-counter;
-    padding-left: 16mm;
-    margin-bottom: 8mm;
+  .action-card {
+    padding: 7mm 6mm;
+    border: 1px solid var(--gray-100);
+    border-radius: 4mm;
     position: relative;
+    background: var(--white);
   }
 
-  .action-item::before {
-    content: counter(action-counter);
+  .action-number {
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 11mm;
-    height: 11mm;
+    top: 5mm;
+    right: 6mm;
+    width: 9mm;
+    height: 9mm;
     background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
     color: var(--white);
     border-radius: 50%;
@@ -332,50 +388,74 @@
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 14px;
+    font-size: 12px;
   }
 
   .action-title {
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 800;
     margin-bottom: 2mm;
     color: var(--black);
+    letter-spacing: -0.015em;
+    padding-right: 12mm;
+    line-height: 1.15;
   }
 
   .action-text {
-    font-size: 12px;
+    font-size: 9.5px;
     color: var(--gray-700);
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
-  /* ===== VERDICT ===== */
+  /* ====================================================== */
+  /* VERDICT + NEXT STEPS — side by side                     */
+  /* ====================================================== */
+  .verdict-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 14mm;
+    height: calc(100% - 12mm);
+    align-items: start;
+  }
+
   .verdict-block {
-    margin-top: 10mm;
     padding: 10mm;
-    border-radius: 6mm;
+    border-radius: 5mm;
     background: linear-gradient(135deg, #FFF0F8 0%, #FFFFFF 50%, #EFF6FF 100%);
     border: 1px solid var(--gray-100);
+    height: 100%;
+  }
+
+  .verdict-eyebrow {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--pink);
+    font-weight: 700;
+    margin-bottom: 4mm;
   }
 
   .verdict-text {
-    font-size: 14px;
+    font-size: 12px;
     color: var(--gray-900);
     line-height: 1.7;
     font-weight: 500;
   }
 
-  /* ===== NEXT STEPS ===== */
-  .next-steps {
-    margin-top: 10mm;
+  .next-steps-block {
+    display: flex;
+    flex-direction: column;
   }
 
   .next-step {
     display: flex;
     align-items: flex-start;
     gap: 4mm;
-    padding: 4mm 0;
+    padding: 5mm 0;
     border-bottom: 1px solid var(--gray-100);
   }
+
+  .next-step:last-child { border-bottom: none; }
 
   .next-step-bullet {
     width: 6mm;
@@ -383,32 +463,45 @@
     border-radius: 50%;
     background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
     flex-shrink: 0;
-    margin-top: 2mm;
+    margin-top: 0.5mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-weight: 800;
+    font-size: 9px;
   }
 
   .next-step-text {
-    font-size: 13px;
+    font-size: 11px;
     color: var(--gray-900);
     font-weight: 500;
     line-height: 1.5;
   }
 
-  /* ===== CTA PAGE (LAST) ===== */
+  /* ====================================================== */
+  /* CTA PAGE (FINAL)                                        */
+  /* ====================================================== */
   .cta-page {
     background: var(--black);
     color: var(--white);
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr;
+    align-items: center;
+    padding: 14mm 18mm;
+    gap: 18mm;
+  }
+
+  .cta-left {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    text-align: center;
-    padding: 30mm 20mm;
+    justify-content: center;
   }
 
   .cta-logo {
-    width: 50mm;
-    height: 50mm;
-    margin-bottom: 15mm;
+    width: 70mm;
+    height: 70mm;
   }
 
   .cta-logo img {
@@ -417,21 +510,26 @@
     object-fit: contain;
   }
 
+  .cta-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
   .cta-eyebrow {
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.25em;
+    letter-spacing: 0.28em;
     color: var(--gray-500);
-    margin-bottom: 6mm;
+    margin-bottom: 5mm;
   }
 
   .cta-title {
     font-size: 48px;
     font-weight: 900;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
-    margin-bottom: 8mm;
-    max-width: 160mm;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 7mm;
   }
 
   .cta-title-gradient {
@@ -442,72 +540,82 @@
   }
 
   .cta-subtitle {
-    font-size: 16px;
+    font-size: 13px;
     color: var(--gray-300);
     line-height: 1.6;
-    max-width: 140mm;
-    margin-bottom: 15mm;
+    margin-bottom: 8mm;
     font-weight: 400;
+    max-width: 130mm;
   }
 
   .cta-features {
-    display: flex;
-    gap: 8mm;
-    margin-bottom: 15mm;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+    margin-bottom: 8mm;
   }
 
   .cta-feature {
-    text-align: left;
-    padding: 5mm 7mm;
+    padding: 4mm 5mm;
     border: 1px solid var(--gray-700);
-    border-radius: 4mm;
+    border-radius: 3mm;
     background: rgba(255, 255, 255, 0.02);
   }
 
   .cta-feature-title {
-    font-size: 11px;
+    font-size: 9px;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.18em;
     color: var(--pink);
-    margin-bottom: 2mm;
-    font-weight: 600;
+    margin-bottom: 1.5mm;
+    font-weight: 700;
   }
 
   .cta-feature-text {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--white);
-    font-weight: 500;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 6mm;
+    margin-top: 2mm;
   }
 
   .cta-button {
     display: inline-block;
-    padding: 6mm 12mm;
+    padding: 5mm 10mm;
     background: linear-gradient(90deg, var(--pink) 0%, var(--blue) 100%);
     color: var(--white);
     border-radius: 100px;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13px;
     text-decoration: none;
     letter-spacing: 0.02em;
-    margin-bottom: 6mm;
   }
 
   .cta-url {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--gray-500);
     letter-spacing: 0.05em;
   }
 
   .cta-footer {
-    margin-top: 20mm;
-    padding-top: 8mm;
+    position: absolute;
+    bottom: 10mm;
+    left: 18mm;
+    right: 18mm;
+    padding-top: 5mm;
     border-top: 1px solid var(--gray-700);
-    font-size: 10px;
+    font-size: 9px;
     color: var(--gray-500);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
   }
 
   @media print {
@@ -518,9 +626,9 @@
 </head>
 <body>
 
-<!-- ============================================ -->
-<!-- COVER PAGE                                    -->
-<!-- ============================================ -->
+<!-- ========================================================= -->
+<!-- PAGE 1 — COVER                                             -->
+<!-- ========================================================= -->
 <div class="page cover">
   <div class="cover-top">
     <div class="cover-logo">AURA ACADEMIE</div>
@@ -528,18 +636,19 @@
   </div>
 
   <div class="cover-middle">
-    <div class="cover-eyebrow">Audit de niche IA</div>
-    <h1 class="cover-title">
-      <span class="cover-title-gradient">Ta niche</span><br>
-      passée au<br>
-      scanner.
-    </h1>
-    <p class="cover-subtitle">
-      Une evaluation honnete et structuree de ton positionnement pour vendre des systemes IA.
-      Meme grille que celle utilisee dans Aura Academie avec les eleves.
-    </p>
+    <div>
+      <div class="cover-eyebrow">Audit de niche IA</div>
+      <h1 class="cover-title">
+        <span class="cover-title-gradient">Ta niche</span><br>
+        passee au scanner.
+      </h1>
+      <p class="cover-subtitle">
+        Une evaluation honnete et structuree de ton positionnement pour vendre des
+        systemes IA. Meme grille que celle utilisee dans Aura Academie avec les eleves.
+      </p>
+    </div>
 
-    <div class="cover-user">
+    <div class="cover-user-card">
       <div class="cover-user-label">Niche evaluee</div>
       <div class="cover-user-name">{{NICHE_SUMMARY}}</div>
     </div>
@@ -551,201 +660,272 @@
   </div>
 </div>
 
-<!-- ============================================ -->
-<!-- SCORE GLOBAL + CRITERIA TABLE                 -->
-<!-- ============================================ -->
+<!-- ========================================================= -->
+<!-- PAGE 2 — SCORE GLOBAL + TABLE                              -->
+<!-- ========================================================= -->
 <div class="page">
   <div class="section-eyebrow">Note globale</div>
-  <h1 class="section-title">Ta niche obtient<br>{{GLOBAL_SCORE}}/10.</h1>
+  <h1 class="section-title">Ta niche obtient {{GLOBAL_SCORE}}/10.</h1>
 
-  <div class="score-hero">
-    <div class="score-label">Score global</div>
-    <div>
-      <span class="score-value">{{GLOBAL_SCORE}}</span><span class="score-suffix">/10</span>
+  <div class="score-layout">
+    <div class="score-hero">
+      <div class="score-label">Score global</div>
+      <div>
+        <span class="score-value">{{GLOBAL_SCORE}}</span><span class="score-suffix">/10</span>
+      </div>
+      <p class="score-caption">Moyenne ponderee des 6 criteres d'evaluation.</p>
+    </div>
+
+    <table class="criteria-table">
+      <thead>
+        <tr>
+          <th>Critere</th>
+          <th>Note</th>
+          <th>Commentaire</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="criteria-name">Potentiel marche</td>
+          <td class="criteria-score {{SCORE_CLASS_C1}}">{{SCORE_C1}}/10</td>
+          <td class="criteria-comment">{{COMMENT_C1}}</td>
+        </tr>
+        <tr>
+          <td class="criteria-name">Accessibilite clients</td>
+          <td class="criteria-score {{SCORE_CLASS_C2}}">{{SCORE_C2}}/10</td>
+          <td class="criteria-comment">{{COMMENT_C2}}</td>
+        </tr>
+        <tr>
+          <td class="criteria-name">Douleur automatisable</td>
+          <td class="criteria-score {{SCORE_CLASS_C3}}">{{SCORE_C3}}/10</td>
+          <td class="criteria-comment">{{COMMENT_C3}}</td>
+        </tr>
+        <tr>
+          <td class="criteria-name">Concurrence agences IA</td>
+          <td class="criteria-score {{SCORE_CLASS_C4}}">{{SCORE_C4}}/10</td>
+          <td class="criteria-comment">{{COMMENT_C4}}</td>
+        </tr>
+        <tr>
+          <td class="criteria-name">Clarte du positionnement</td>
+          <td class="criteria-score {{SCORE_CLASS_C5}}">{{SCORE_C5}}/10</td>
+          <td class="criteria-comment">{{COMMENT_C5}}</td>
+        </tr>
+        <tr>
+          <td class="criteria-name">Quick wins possibles</td>
+          <td class="criteria-score {{SCORE_CLASS_C6}}">{{SCORE_C6}}/10</td>
+          <td class="criteria-comment">{{COMMENT_C6}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- PAGE 3 — ANALYSIS C1, C2, C3                               -->
+<!-- ========================================================= -->
+<div class="page">
+  <div class="section-eyebrow">Analyse detaillee — 1 / 2</div>
+  <h2 class="section-title">Le raisonnement derriere chaque note.</h2>
+
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <div class="analysis-head">
+        <div class="analysis-badge">{{SCORE_C1}}/10</div>
+        <div class="analysis-title">Potentiel marche</div>
+      </div>
+      <div class="analysis-content">{{ANALYSIS_C1}}</div>
+    </div>
+
+    <div class="analysis-card">
+      <div class="analysis-head">
+        <div class="analysis-badge">{{SCORE_C2}}/10</div>
+        <div class="analysis-title">Accessibilite clients</div>
+      </div>
+      <div class="analysis-content">{{ANALYSIS_C2}}</div>
+    </div>
+
+    <div class="analysis-card">
+      <div class="analysis-head">
+        <div class="analysis-badge">{{SCORE_C3}}/10</div>
+        <div class="analysis-title">Douleur automatisable</div>
+      </div>
+      <div class="analysis-content">{{ANALYSIS_C3}}</div>
     </div>
   </div>
-
-  <table class="criteria-table">
-    <thead>
-      <tr>
-        <th>Critere</th>
-        <th>Note</th>
-        <th>Commentaire</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="criteria-name">Potentiel marche</td>
-        <td class="criteria-score {{SCORE_CLASS_C1}}">{{SCORE_C1}}/10</td>
-        <td class="criteria-comment">{{COMMENT_C1}}</td>
-      </tr>
-      <tr>
-        <td class="criteria-name">Accessibilite clients</td>
-        <td class="criteria-score {{SCORE_CLASS_C2}}">{{SCORE_C2}}/10</td>
-        <td class="criteria-comment">{{COMMENT_C2}}</td>
-      </tr>
-      <tr>
-        <td class="criteria-name">Douleur automatisable</td>
-        <td class="criteria-score {{SCORE_CLASS_C3}}">{{SCORE_C3}}/10</td>
-        <td class="criteria-comment">{{COMMENT_C3}}</td>
-      </tr>
-      <tr>
-        <td class="criteria-name">Concurrence agences IA</td>
-        <td class="criteria-score {{SCORE_CLASS_C4}}">{{SCORE_C4}}/10</td>
-        <td class="criteria-comment">{{COMMENT_C4}}</td>
-      </tr>
-      <tr>
-        <td class="criteria-name">Clarte du positionnement</td>
-        <td class="criteria-score {{SCORE_CLASS_C5}}">{{SCORE_C5}}/10</td>
-        <td class="criteria-comment">{{COMMENT_C5}}</td>
-      </tr>
-      <tr>
-        <td class="criteria-name">Quick wins possibles</td>
-        <td class="criteria-score {{SCORE_CLASS_C6}}">{{SCORE_C6}}/10</td>
-        <td class="criteria-comment">{{COMMENT_C6}}</td>
-      </tr>
-    </tbody>
-  </table>
 </div>
 
-<!-- ============================================ -->
-<!-- ANALYSIS BY CRITERION                         -->
-<!-- ============================================ -->
+<!-- ========================================================= -->
+<!-- PAGE 4 — ANALYSIS C4, C5, C6                               -->
+<!-- ========================================================= -->
 <div class="page">
-  <div class="section-eyebrow">Analyse detaillee</div>
-  <h2 class="analysis-section-title">Le raisonnement<br>derriere chaque note.</h2>
+  <div class="section-eyebrow">Analyse detaillee — 2 / 2</div>
+  <h2 class="section-title">Le raisonnement derriere chaque note.</h2>
 
-  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C1}}/10</span>Potentiel marche</h3>
-  <div class="criterion-content">{{ANALYSIS_C1}}</div>
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <div class="analysis-head">
+        <div class="analysis-badge">{{SCORE_C4}}/10</div>
+        <div class="analysis-title">Concurrence agences IA</div>
+      </div>
+      <div class="analysis-content">{{ANALYSIS_C4}}</div>
+    </div>
 
-  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C2}}/10</span>Accessibilite clients</h3>
-  <div class="criterion-content">{{ANALYSIS_C2}}</div>
+    <div class="analysis-card">
+      <div class="analysis-head">
+        <div class="analysis-badge">{{SCORE_C5}}/10</div>
+        <div class="analysis-title">Clarte positionnement</div>
+      </div>
+      <div class="analysis-content">{{ANALYSIS_C5}}</div>
+    </div>
 
-  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C3}}/10</span>Douleur automatisable</h3>
-  <div class="criterion-content">{{ANALYSIS_C3}}</div>
+    <div class="analysis-card">
+      <div class="analysis-head">
+        <div class="analysis-badge">{{SCORE_C6}}/10</div>
+        <div class="analysis-title">Quick wins possibles</div>
+      </div>
+      <div class="analysis-content">{{ANALYSIS_C6}}</div>
+    </div>
+  </div>
 </div>
 
+<!-- ========================================================= -->
+<!-- PAGE 5 — STRENGTHS / WEAKNESSES                            -->
+<!-- ========================================================= -->
 <div class="page">
-  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C4}}/10</span>Concurrence agences IA</h3>
-  <div class="criterion-content">{{ANALYSIS_C4}}</div>
+  <div class="section-eyebrow">Bilan</div>
+  <h2 class="section-title">Tes forces et les angles morts a corriger.</h2>
 
-  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C5}}/10</span>Clarte du positionnement</h3>
-  <div class="criterion-content">{{ANALYSIS_C5}}</div>
+  <div class="sw-layout">
+    <div class="sw-column">
+      <div class="verdict-eyebrow" style="color: var(--pink);">Ce qui est solide</div>
+      {{STRENGTHS_BLOCKS}}
+    </div>
 
-  <h3 class="criterion-title"><span class="criterion-badge">{{SCORE_C6}}/10</span>Quick wins possibles</h3>
-  <div class="criterion-content">{{ANALYSIS_C6}}</div>
+    <div class="sw-column">
+      <div class="verdict-eyebrow" style="color: var(--blue);">Ce qui doit etre ameliore</div>
+      {{WEAKNESSES_BLOCKS}}
+    </div>
+  </div>
 </div>
 
-<!-- ============================================ -->
-<!-- STRENGTHS & WEAKNESSES                        -->
-<!-- ============================================ -->
-<div class="page">
-  <div class="section-eyebrow">Ce qui est solide</div>
-  <h2 class="analysis-section-title">Tes points forts.</h2>
-  {{STRENGTHS_BLOCKS}}
-
-  <div class="section-eyebrow" style="margin-top: 15mm;">Ce qui doit etre ameliore</div>
-  <h2 class="analysis-section-title">Les angles morts<br>a corriger.</h2>
-  {{WEAKNESSES_BLOCKS}}
-</div>
-
-<!-- ============================================ -->
-<!-- ACTION PLAN — 6 LEVIERS                       -->
-<!-- ============================================ -->
+<!-- ========================================================= -->
+<!-- PAGE 6 — ACTION PLAN (6 leviers grid 3x2)                  -->
+<!-- ========================================================= -->
 <div class="page">
   <div class="section-eyebrow">Plan d'action</div>
-  <h2 class="analysis-section-title">6 leviers a activer<br>cette semaine.</h2>
+  <h2 class="section-title">6 leviers a activer cette semaine.</h2>
 
-  <ol class="action-list">
-    <li class="action-item">
+  <div class="action-grid">
+    <div class="action-card">
+      <div class="action-number">1</div>
       <div class="action-title">Commence par ton entourage</div>
-      <div class="action-text">Identifie dans ton reseau proche une personne dans la niche cible et propose une demo live sur ses vraies donnees. C'est le chemin le plus court vers ta premiere preuve sociale.</div>
-    </li>
-    <li class="action-item">
-      <div class="action-title">Chiffre le ROI total du systeme</div>
-      <div class="action-text">Cout horaire du decideur multiplie par les heures economisees, cout evite des erreurs, onboarding accelere. Arrive face au prospect avec un ROI annuel chiffre, conservateur et source. C'est ce qui justifie le ticket sans negociation.</div>
-    </li>
-    <li class="action-item">
+      <div class="action-text">Identifie dans ton reseau proche une personne dans la niche cible et propose une demo live sur ses vraies donnees. Le chemin le plus court vers ta premiere preuve sociale.</div>
+    </div>
+    <div class="action-card">
+      <div class="action-number">2</div>
+      <div class="action-title">Chiffre le ROI total</div>
+      <div class="action-text">Cout horaire du decideur multiplie par les heures economisees, cout evite des erreurs, onboarding accelere. ROI annuel chiffre, conservateur et source. C'est ce qui justifie le ticket.</div>
+    </div>
+    <div class="action-card">
+      <div class="action-number">3</div>
       <div class="action-title">Ne te limite pas a l'offre initiale</div>
-      <div class="action-text">L'horizontale que tu as choisie est un point d'entree dans une verticale. A mesure que tu discutes avec des clients, tu identifies d'autres douleurs. Objectif a 6-12 mois : devenir la reference IA de cette verticale.</div>
-    </li>
-    <li class="action-item">
-      <div class="action-title">Appuie-toi sur les plateformes ouvertes par API</div>
-      <div class="action-text">Identifie les outils deja utilises par ta niche qui exposent une API (Pennylane, Qonto, HubSpot...). Vends-toi comme une surcouche intelligente du logiciel existant plutot qu'un nouvel outil a adopter. Moins de friction a l'achat.</div>
-    </li>
-    <li class="action-item">
-      <div class="action-title">Definis input et output du systeme</div>
-      <div class="action-text">Precise ce qui entre (fichiers, frequence) et ce qui sort (interface, format, alertes). C'est ce qui permet au prospect de se projeter. n8n pour aller vite, Claude Code pour la robustesse en production.</div>
-    </li>
-    <li class="action-item">
-      <div class="action-title">Ne promets pas 7 jours de livraison</div>
-      <div class="action-text">Avant d'avoir quelque chose de replicable en production, compte minimum 3 semaines. Mieux vaut sous-promettre et sur-livrer. Un premier client decu sur les delais est bien plus dommageable qu'un prospect a qui on a annonce 4 semaines des le depart.</div>
-    </li>
-  </ol>
+      <div class="action-text">L'horizontale choisie est un point d'entree dans une verticale. Identifie d'autres douleurs au fil des discussions. Objectif a 6-12 mois : devenir la reference IA de la verticale.</div>
+    </div>
+    <div class="action-card">
+      <div class="action-number">4</div>
+      <div class="action-title">Appuie-toi sur les API existantes</div>
+      <div class="action-text">Identifie les outils deja utilises dans la niche qui exposent une API (Pennylane, Qonto, HubSpot...). Vends-toi comme une surcouche intelligente. Moins de friction a l'achat.</div>
+    </div>
+    <div class="action-card">
+      <div class="action-number">5</div>
+      <div class="action-title">Definis input et output clairs</div>
+      <div class="action-text">Precise ce qui entre (fichiers, frequence) et ce qui sort (interface, format, alertes). Le prospect peut se projeter. n8n pour aller vite, Claude Code pour la robustesse en prod.</div>
+    </div>
+    <div class="action-card">
+      <div class="action-number">6</div>
+      <div class="action-title">Ne promets pas 7 jours</div>
+      <div class="action-text">Avant un systeme replicable en production, compte minimum 3 semaines. Mieux vaut sous-promettre et sur-livrer. Un premier client decu sur les delais est dommageable.</div>
+    </div>
+  </div>
 </div>
 
-<!-- ============================================ -->
-<!-- VERDICT + NEXT STEPS                          -->
-<!-- ============================================ -->
+<!-- ========================================================= -->
+<!-- PAGE 7 — VERDICT + NEXT STEPS                              -->
+<!-- ========================================================= -->
 <div class="page">
-  <div class="section-eyebrow">Verdict</div>
-  <h2 class="analysis-section-title">Synthese.</h2>
+  <div class="section-eyebrow">Synthese</div>
+  <h2 class="section-title">Verdict et prochaines etapes.</h2>
 
-  <div class="verdict-block">
-    <p class="verdict-text">{{VERDICT_TEXT}}</p>
-  </div>
+  <div class="verdict-layout">
+    <div class="verdict-block">
+      <div class="verdict-eyebrow">Verdict</div>
+      <p class="verdict-text">{{VERDICT_TEXT}}</p>
+    </div>
 
-  <div class="section-eyebrow" style="margin-top: 15mm;">Prochaines etapes</div>
-  <h2 class="analysis-section-title">Ce que tu fais<br>cette semaine.</h2>
-
-  <div class="next-steps">
-    <div class="next-step"><div class="next-step-bullet"></div><div class="next-step-text">{{NEXT_STEP_1}}</div></div>
-    <div class="next-step"><div class="next-step-bullet"></div><div class="next-step-text">{{NEXT_STEP_2}}</div></div>
-    <div class="next-step"><div class="next-step-bullet"></div><div class="next-step-text">{{NEXT_STEP_3}}</div></div>
+    <div class="next-steps-block">
+      <div class="verdict-eyebrow">Cette semaine</div>
+      <div class="next-step">
+        <div class="next-step-bullet">1</div>
+        <div class="next-step-text">{{NEXT_STEP_1}}</div>
+      </div>
+      <div class="next-step">
+        <div class="next-step-bullet">2</div>
+        <div class="next-step-text">{{NEXT_STEP_2}}</div>
+      </div>
+      <div class="next-step">
+        <div class="next-step-bullet">3</div>
+        <div class="next-step-text">{{NEXT_STEP_3}}</div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- ============================================ -->
-<!-- CTA PAGE (FINAL) — Aura Academie               -->
-<!-- ============================================ -->
+<!-- ========================================================= -->
+<!-- PAGE 8 — CTA AURA ACADEMIE                                 -->
+<!-- ========================================================= -->
 <div class="page cta-page">
-  <div class="cta-logo">
-    <img src="assets/logo.png" alt="AURA" />
-  </div>
-
-  <div class="cta-eyebrow">Tu veux passer a la vitesse superieure ?</div>
-
-  <h1 class="cta-title">
-    On peut <span class="cta-title-gradient">t'aider a scaler</span><br>
-    ton offre d'agence IA.
-  </h1>
-
-  <p class="cta-subtitle">
-    Aura Academie c'est la formation complete pour vendre des systemes IA en B2B :
-    positionnement, prospection, closing, delivery, scale. 50 eleves qui generent entre
-    5 et 30K€/mois avec leur offre d'agence IA.
-  </p>
-
-  <div class="cta-features">
-    <div class="cta-feature">
-      <div class="cta-feature-title">Methode</div>
-      <div class="cta-feature-text">Du 0 a 30K€/mois</div>
-    </div>
-    <div class="cta-feature">
-      <div class="cta-feature-title">Communaute</div>
-      <div class="cta-feature-text">50 eleves actifs</div>
-    </div>
-    <div class="cta-feature">
-      <div class="cta-feature-title">Suivi</div>
-      <div class="cta-feature-text">Audits niches + R1 reels</div>
+  <div class="cta-left">
+    <div class="cta-logo">
+      <img src="assets/logo.png" alt="AURA" />
     </div>
   </div>
 
-  <a href="https://aura-academie.com" class="cta-button">Rejoindre Aura Academie</a>
-  <div class="cta-url">aura-academie.com</div>
+  <div class="cta-right">
+    <div class="cta-eyebrow">Tu veux passer a la vitesse superieure ?</div>
+    <h1 class="cta-title">
+      On peut <span class="cta-title-gradient">t'aider a scaler</span><br>
+      ton offre d'agence IA.
+    </h1>
+    <p class="cta-subtitle">
+      Aura Academie c'est la formation complete pour vendre des systemes IA en B2B :
+      positionnement, prospection, closing, delivery, scale. <strong>50 eleves</strong>
+      qui generent <strong>entre 5 et 30K€/mois</strong> avec leur offre d'agence IA.
+    </p>
+
+    <div class="cta-features">
+      <div class="cta-feature">
+        <div class="cta-feature-title">Methode</div>
+        <div class="cta-feature-text">Du 0 a 30K€/mois</div>
+      </div>
+      <div class="cta-feature">
+        <div class="cta-feature-title">Communaute</div>
+        <div class="cta-feature-text">50 eleves actifs</div>
+      </div>
+      <div class="cta-feature">
+        <div class="cta-feature-title">Suivi</div>
+        <div class="cta-feature-text">Audits + R1 reels</div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a href="https://aura-academie.com" class="cta-button">Rejoindre Aura Academie</a>
+      <div class="cta-url">aura-academie.com</div>
+    </div>
+  </div>
 
   <div class="cta-footer">
-    Aura Academie · Par Baptiste Simard · {{DATE_SHORT}}
+    <div>Aura Academie · Par Baptiste Simard</div>
+    <div>{{DATE_SHORT}}</div>
   </div>
 </div>
 
