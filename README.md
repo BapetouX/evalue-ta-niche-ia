@@ -30,7 +30,7 @@ a l'installer pas a pas.
 Ouvre ton terminal et tape :
 
 ```bash
-git clone https://github.com/baptiste-simard/evalue-ta-niche-ia.git ~/.claude/skills/evalue-ta-niche-ia
+git clone https://github.com/BapetouX/evalue-ta-niche-ia.git ~/.claude/skills/evalue-ta-niche-ia
 ```
 
 Si tu n'as pas `git`, telecharge le ZIP du repo depuis GitHub, dezippe-le, et place le
