@@ -1,5 +1,7 @@
 .DS_Store
 audit-niche-*.md
+audit-niche-*.html
+audit-niche-*.pdf
 *.swp
 .idea/
 .vscode/
