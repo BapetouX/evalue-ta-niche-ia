@@ -20,7 +20,7 @@ et plan d'action.
 ### Pre-requis
 
 Avoir **Claude Code** installe sur ton Mac ou Windows.
-Si c'est pas le cas → [aura-academy.com/aura-os](https://aura-academy.com) pour apprendre
+Si c'est pas le cas → [os.aura-academie.com](https://os.aura-academie.com) pour apprendre
 a l'installer pas a pas.
 
 ### Etape 1 — Cloner le repo
@@ -85,7 +85,8 @@ Un fichier `audit-niche-AAAA-MM-JJ.md` dans ton dossier courant, avec :
 
 ## Pour aller plus loin
 
-- **Apprendre a vendre des systemes IA en B2B** → [Aura Academy](https://aura-academy.com)
+- **Apprendre a installer et utiliser Claude Code** (et des skills comme celui-ci) → [Aura OS](https://os.aura-academie.com)
+- **Apprendre a vendre des systemes IA en B2B** → [Aura Academy](https://aura-academie.com)
 - **Tu as une boite et tu veux qu'on installe ton systeme IA pour toi** → [Velios AI](https://velios.ai)
 
 ---

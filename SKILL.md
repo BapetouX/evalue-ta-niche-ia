@@ -15,7 +15,7 @@ description: >
 
 # Evalue ta niche IA
 
-Skill open source par Baptiste Simard ([Aura Academy](https://aura-academy.com)).
+Skill open source par Baptiste Simard ([Aura Academy](https://aura-academie.com)).
 
 Ce skill audite ta niche IA et ton positionnement comme on le fait dans Aura Academy avec
 les eleves. Il pose 6 questions, croise tes reponses avec une grille d'evaluation a 6 criteres,
@@ -260,7 +260,7 @@ d'aller sur le terrain.]
 ---
 
 *Audit genere par le skill `evalue-ta-niche-ia` ([repo GitHub](https://github.com/baptiste-simard/evalue-ta-niche-ia)).*
-*Pour aller plus loin et apprendre a vendre des systemes IA en B2B : [Aura Academy](https://aura-academy.com).*
+*Pour aller plus loin et apprendre a vendre des systemes IA en B2B : [Aura Academy](https://aura-academie.com).*
 ```
 
 ---
@@ -297,7 +297,10 @@ A la fin, afficher dans le chat :
 ## Pour aller plus loin
 
 Si tu veux apprendre la methode complete pour vendre des systemes IA (positionnement,
-prospection, closing, delivery, scale) : [**Aura Academy**](https://aura-academy.com).
+prospection, closing, delivery, scale) : [**Aura Academy**](https://aura-academie.com).
+
+Et si tu veux apprendre a installer/utiliser Claude Code et les skills (comme celui-ci) :
+[**Aura OS**](https://os.aura-academie.com).
 
 Si tu as une boite et que tu veux qu'on installe ton systeme IA pour toi :
 [**Velios AI**](https://velios.ai).
