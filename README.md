@@ -10,10 +10,11 @@ accessibilite, douleur automatisable, concurrence, clarte du positionnement, qui
 et te sort **un rapport PDF de 7 pages brande Aura** avec note globale, analyse, points
 forts, points faibles et plan d'action.
 
-**Sortie** : un fichier HTML stylé (gradient rose -> blanc -> bleu) qui s'ouvre dans ton
-navigateur, exportable en PDF via Cmd+P.
+**Sortie** : un PDF brande Aura (gradient rose -> blanc -> bleu, format 16:9 paysage)
+genere automatiquement via Chrome headless. Le HTML source reste a cote si tu veux
+editer une variable et regenerer.
 **Duree** : 5-10 minutes.
-**Cout** : gratuit (faut juste avoir Claude Code installe).
+**Cout** : gratuit (faut juste avoir Claude Code + Chrome installes).
 
 ---
 
@@ -46,13 +47,12 @@ evalue ma niche
 
 Le skill se declenche automatiquement et te pose les 6 questions une par une.
 
-### Etape 3 — Exporter en PDF
+### Etape 3 — Le PDF est genere automatiquement
 
-Quand le rapport s'ouvre dans ton navigateur :
-1. Fais **Cmd+P** (Mac) ou **Ctrl+P** (Windows)
-2. Choisis **"Enregistrer en PDF"** comme destination
-3. **Decoche "En-tetes et pieds de page"** pour un rendu propre
-4. Clique sur **Enregistrer**
+Le skill convertit le HTML en PDF via Chrome headless et ouvre le PDF directement.
+Le HTML source reste a cote si tu veux ajuster une variable et regenerer.
+
+Pre-requis : avoir **Google Chrome** (ou Chromium / Brave / Edge) installe.
 
 ---
 

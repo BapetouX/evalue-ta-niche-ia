@@ -5,9 +5,8 @@ description: >
   Le skill mene une mini-interview structuree (6 questions), puis produit un rapport PDF
   brande Aura Academie au format 16:9 paysage (12 pages : score, radar visuel, analyse,
   sizing marche, plan d'action, templates prospection adaptes, roadmap 30/60/90 jours).
-  Le rapport est genere en HTML local (style Aura : gradient rose / blanc / bleu) puis
-  s'ouvre automatiquement dans le navigateur ; l'utilisateur fait Cmd+P pour l'enregistrer
-  en PDF.
+  Le rapport est genere en HTML local (style Aura : gradient rose / blanc / bleu), converti
+  automatiquement en PDF via Chrome headless, puis le PDF s'ouvre dans le viewer macOS.
   Utilise ce skill quand tu veux valider ta niche avant de prospecter, savoir si ton
   positionnement IA tient la route, ou avoir un audit honnete de ton offre.
   Triggers : "evalue ma niche", "valide ma niche", "audit ma niche IA", "mon positionnement",
@@ -237,13 +236,44 @@ mkdir -p "$ASSETS_DIR"
 cp "$HOME/.claude/skills/evalue-ta-niche-ia/assets/logo.png" "$ASSETS_DIR/logo.png"
 ```
 
-**Ouvrir dans le navigateur** :
+**Convertir le HTML en PDF automatiquement** (macOS, Chrome headless) :
 
 ```bash
-open "$OUTPUT_PATH"  # macOS
-# ou : xdg-open "$OUTPUT_PATH"  # Linux
-# ou : start "$OUTPUT_PATH"  # Windows
+PDF_PATH="${OUTPUT_PATH%.html}.pdf"
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+# Fallbacks si Chrome n'est pas a l'emplacement par defaut
+if [ ! -x "$CHROME" ]; then
+  for c in "/Applications/Chromium.app/Contents/MacOS/Chromium" \
+           "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" \
+           "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"; do
+    [ -x "$c" ] && CHROME="$c" && break
+  done
+fi
+
+"$CHROME" --headless --disable-gpu \
+  --print-to-pdf="$PDF_PATH" \
+  --no-pdf-header-footer \
+  --no-margins \
+  "file://$OUTPUT_PATH"
 ```
+
+Le template definit deja `@page { size: 297mm 167mm; margin: 0; }` donc Chrome headless
+respecte automatiquement le format 16:9 paysage sans en-tete ni pied de page.
+
+**Linux** : remplacer le bloc CHROME par `google-chrome` ou `chromium` directement.
+**Windows** : utiliser `chrome.exe` avec les memes flags.
+
+**Ouvrir le PDF** :
+
+```bash
+open "$PDF_PATH"  # macOS
+# ou : xdg-open "$PDF_PATH"  # Linux
+# ou : start "$PDF_PATH"  # Windows
+```
+
+Garder le HTML a cote du PDF — il sert de source editable si l'utilisateur veut
+ajuster une variable et regenerer.
 
 ---
 
@@ -251,19 +281,14 @@ open "$OUTPUT_PATH"  # macOS
 
 Afficher dans le chat :
 
-> Ton audit est pret. Le rapport vient de s'ouvrir dans ton navigateur.
+> Ton audit est pret. Le PDF vient de s'ouvrir.
 >
 > **Note globale : X.X / 10** ({{SCORE_TIER}})
 >
 > [2-3 phrases sur les conclusions principales]
 >
-> **Pour le sauvegarder en PDF (format 16:9)** :
-> 1. Dans le navigateur, fais Cmd+P (Mac) ou Ctrl+P (Windows)
-> 2. Choisis "Enregistrer en PDF" comme destination
-> 3. Mets l'orientation sur **Paysage**
-> 4. Dans "Format papier" : choisis **Personnalise** -> 297mm x 167mm (ou "A4 paysage" en fallback)
-> 5. Decoche "En-tetes et pieds de page"
-> 6. Clique sur "Enregistrer"
+> Fichier PDF : `[chemin]`
+> Fichier HTML source (editable) : `[chemin]`
 >
 > Tu veux que je t'aide a travailler sur un point faible specifique ?
 
